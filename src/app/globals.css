@@ -1,10 +1,61 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
+
   body {
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-family: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FBF9F3;
+    color: #1A1A18;
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  }
+}
+
+/* Custom champagne-gold slider for Atelier calculators */
+input[type="range"].atelier-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: rgba(201, 162, 75, 0.4);
+  outline: none;
+}
+
+input[type="range"].atelier-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #C9A24B;
+  border: 2px solid #091713;
+  transform: rotate(45deg);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+input[type="range"].atelier-range::-webkit-slider-thumb:hover {
+  background: #B38B35;
+  transform: rotate(45deg) scale(1.1);
+}
+
+input[type="range"].atelier-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: #C9A24B;
+  border: 2px solid #091713;
+  border-radius: 0;
+  transform: rotate(45deg);
+  cursor: pointer;
 }

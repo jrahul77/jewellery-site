@@ -7,14 +7,14 @@ export const APP_CONFIG = {
   frontendPort: 3007,
   navShowcaseLabel: "Live Rates & Catalog",
   theme: {
-  "heroBg": "from-[#2A0505] via-[#450A0A] to-[#5C1212]",
-  "accentBg": "bg-yellow-600 hover:bg-yellow-700 text-white",
-  "accentText": "text-yellow-700",
-  "accentSoft": "bg-yellow-50 text-yellow-950 border-yellow-200",
-  "badgeDark": "bg-yellow-400/15 text-yellow-200 border-yellow-400/30",
-  "surfaceTint": "bg-[#FFFBF2]",
-  "primaryHex": "#450A0A",
-  "accentHex": "#CA8A04"
+  "heroBg": "from-[#091713] via-[#0F241D] to-[#091713]",
+  "accentBg": "bg-[#C9A24B] hover:bg-[#B38B35] text-[#091713]",
+  "accentText": "text-[#C9A24B]",
+  "accentSoft": "bg-[#FBF9F3] text-[#091713] border-[#C9A24B]/40",
+  "badgeDark": "bg-[#C9A24B]/10 text-[#E8D5A3] border-[#C9A24B]/40",
+  "surfaceTint": "bg-[#FBF9F3]",
+  "primaryHex": "#091713",
+  "accentHex": "#C9A24B"
 },
   inquiryTypes: [
   {
@@ -246,8 +246,8 @@ export const DEFAULT_CMS: CmsContent = {
     "twitter": "https://x.com/jewellery_erp",
     "instagram": "https://instagram.com/jewellery.erp"
   },
-  "primary_color": "#450A0A",
-  "accent_color": "#CA8A04"
+  "primary_color": "#091713",
+  "accent_color": "#C9A24B"
 };
 
 export const FALLBACK_ERP: Record<string, any> = {

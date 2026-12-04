@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Cinzel, Raleway } from "next/font/google";
 import "./globals.css";
 
-const fontSans = Plus_Jakarta_Sans({
+const cinzel = Cinzel({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
+});
+
+const raleway = Raleway({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-body",
 });
 
 export const metadata: Metadata = {
   title: "thrumble.jewellery — BIS Hallmarked Fine Jewellery, Bullion & Atelier ERP",
-  description: "Track live 24K/22K gold and silver rates straight from our showroom desk, explore fine bridal and everyday collections, and discover monthly Gold Savings Schemes \u2014 powered by thrumble.jewellery ERP.",
+  description:
+    "Track live 24K/22K gold and silver rates straight from our showroom desk, explore fine bridal and everyday collections, and discover monthly Gold Savings Schemes — powered by thrumble.jewellery ERP.",
 };
 
 export default function RootLayout({
@@ -18,8 +26,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${fontSans.className} bg-white text-slate-900 antialiased`}>
+    <html lang="en" className={`${cinzel.variable} ${raleway.variable}`}>
+      <body className="font-body bg-[#FBF9F3] text-[#1A1A18] antialiased selection:bg-[#C9A24B]/25 selection:text-[#091713]">
         {children}
       </body>
     </html>
