@@ -169,7 +169,7 @@ export function ContactForm() {
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="+91 98765 43210"
+              placeholder="+1 (212) 555-0194"
               className={inputClass}
             />
           </div>

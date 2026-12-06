@@ -15,9 +15,9 @@ const raleway = Raleway({
 });
 
 export const metadata: Metadata = {
-  title: "thrumble.jewellery — BIS Hallmarked Fine Jewellery, Bullion & Atelier ERP",
+  title: "thrumble.jewellery — GIA-Certified Fine Jewellery, Bullion & Atelier ERP",
   description:
-    "Track live 24K/22K gold and silver rates straight from our showroom desk, explore fine bridal and everyday collections, and discover monthly Gold Savings Schemes — powered by thrumble.jewellery ERP.",
+    "Track live 24K/18K gold and platinum rates in USD straight from our Fifth Avenue desk, explore GIA-certified bridal and high jewellery collections, and discover our Atelier Gold & Bridal Vault Plan — powered by thrumble.jewellery ERP.",
 };
 
 export default function RootLayout({

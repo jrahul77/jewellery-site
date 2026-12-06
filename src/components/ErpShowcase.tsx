@@ -11,7 +11,7 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
   const schemes: any[] = erp.gold_schemes || [];
 
   const [catId, setCatId] = useState<number | "ALL">("ALL");
-  const [monthlyPlan, setMonthlyPlan] = useState<number>(10000);
+  const [monthlyPlan, setMonthlyPlan] = useState<number>(500);
 
   const filteredProducts =
     catId === "ALL" ? products : products.filter((p) => Number(p.category_id) === catId);
@@ -24,7 +24,7 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
           <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-[#C9A24B]/25">
             <div className="flex items-center gap-2.5 text-xs font-display font-semibold uppercase tracking-[0.18em] text-[#E8D5A3]">
               <TrendingUp className="w-4 h-4 text-[#C9A24B]" />
-              <span>Today&apos;s Live Showroom Bullion Rates (Per Gram)</span>
+              <span>Today&apos;s Live Salon Bullion Rates (USD Per Gram)</span>
             </div>
             <span className="text-[11px] uppercase tracking-[0.14em] text-[#C9A24B]/80">
               ◆ Synced live from thrumble.jewellery ERP
@@ -46,7 +46,7 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
                   </span>
                 </div>
                 <div className="font-display text-2xl font-semibold text-[#FBF9F3] mt-3 tracking-wide">
-                  ₹{Number(r.rate_per_gram || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                  ${Number(r.rate_per_gram || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
                 </div>
                 <div className="text-[11px] text-[#E8D5A3]/65 mt-1.5 truncate border-t border-[#C9A24B]/15 pt-2">
                   {r.notes || "Per 1 Gram"}
@@ -65,7 +65,7 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
               <span>◆</span> Haute Joaillerie Vault
             </div>
             <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#091713] tracking-[0.06em] flex items-center gap-2.5">
-              <Gem className="w-5 h-5 text-[#C9A24B]" /> BIS HUID Hallmarked Collection
+              <Gem className="w-5 h-5 text-[#C9A24B]" /> GIA &amp; Assay Certified Collection
             </h3>
           </div>
 
@@ -120,7 +120,7 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
               </div>
               <div className="pt-4 border-t border-[#C9A24B]/25 flex items-center justify-between text-xs">
                 <span className="text-[#57534E]">
-                  Making: <strong className="text-[#1A1A18]">{p.making_charge_value}%</strong> · GST {p.gst_rate}%
+                  Craft: <strong className="text-[#1A1A18]">{p.making_charge_value}%</strong> · Tax {p.gst_rate}%
                 </span>
                 <Link
                   href={`/contact?type=bridal_consultation&subject=${encodeURIComponent(`Design Inquiry: ${p.name} (${p.sku})`)}`}
@@ -139,13 +139,13 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
         <div className="border border-[#C9A24B]/25 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div>
             <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B38B35] border border-[#C9A24B]/40 bg-[#FBF9F3] px-3 py-1 mb-4">
-              <PiggyBank className="w-3.5 h-3.5 text-[#C9A24B]" /> Monthly Gold Savings Plans
+              <PiggyBank className="w-3.5 h-3.5 text-[#C9A24B]" /> Atelier Gold &amp; Bridal Vault Plans
             </span>
             <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#091713] tracking-[0.05em]">
-              11+1 Suvarna Accumulation Calculator
+              11+1 Atelier Gold Vault Calculator
             </h3>
             <p className="text-sm text-[#57534E] mt-3 leading-relaxed">
-              Pay 11 disciplined monthly installments and unlock a 100% 12th-month showroom bonus toward BIS hallmarked jewellery.
+              Pay 11 disciplined monthly installments in USD and unlock a 100% 12th-month maison bonus toward GIA-certified fine jewellery.
             </p>
             <div className="mt-6 space-y-3">
               {schemes.map((s) => (
@@ -162,7 +162,7 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
                     </div>
                   </div>
                   <div className="text-right font-display font-semibold text-[#091713] text-base">
-                    ₹{Number(s.monthly_amount).toLocaleString("en-IN")}
+                    ${Number(s.monthly_amount).toLocaleString("en-US")}
                     <span className="text-xs font-body text-[#57534E]">/mo</span>
                   </div>
                 </div>
@@ -175,21 +175,21 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
               <label className="flex items-baseline justify-between text-[11px] font-semibold uppercase tracking-[0.16em] text-[#57534E] mb-4">
                 <span>Monthly Installment</span>
                 <span className="font-display text-[#091713] text-2xl tracking-wide">
-                  ₹{monthlyPlan.toLocaleString("en-IN")}
+                  ${monthlyPlan.toLocaleString("en-US")}
                 </span>
               </label>
               <input
                 type="range"
-                min={2000}
-                max={50000}
-                step={1000}
+                min={250}
+                max={2500}
+                step={50}
                 value={monthlyPlan}
                 onChange={(e) => setMonthlyPlan(Number(e.target.value))}
                 className="w-full atelier-range"
               />
               <div className="flex justify-between text-[10px] uppercase tracking-[0.12em] text-[#57534E] mt-2">
-                <span>₹2,000</span>
-                <span>₹50,000</span>
+                <span>$250</span>
+                <span>$2,500</span>
               </div>
             </div>
 
@@ -199,7 +199,7 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
                   You Pay (11 Mo)
                 </div>
                 <div className="font-display font-semibold text-[#091713] text-sm sm:text-base mt-1">
-                  ₹{(monthlyPlan * 11).toLocaleString("en-IN")}
+                  ${(monthlyPlan * 11).toLocaleString("en-US")}
                 </div>
               </div>
               <div className="bg-white p-3.5 border border-[#C9A24B]/30">
@@ -207,7 +207,7 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
                   Atelier Bonus
                 </div>
                 <div className="font-display font-semibold text-[#B38B35] text-sm sm:text-base mt-1">
-                  +₹{monthlyPlan.toLocaleString("en-IN")}
+                  +${monthlyPlan.toLocaleString("en-US")}
                 </div>
               </div>
               <div className="bg-[#091713] text-[#FBF9F3] p-3.5 border border-[#C9A24B]">
@@ -215,16 +215,16 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
                   Total Value
                 </div>
                 <div className="font-display font-semibold text-sm sm:text-base mt-1">
-                  ₹{(monthlyPlan * 12).toLocaleString("en-IN")}
+                  ${(monthlyPlan * 12).toLocaleString("en-US")}
                 </div>
               </div>
             </div>
 
             <Link
-              href={`/contact?type=gold_scheme&subject=${encodeURIComponent(`Gold Savings Plan Enrollment (₹${monthlyPlan}/month)`)}`}
+              href={`/contact?type=gold_scheme&subject=${encodeURIComponent(`Atelier Gold Vault Plan Enrollment ($${monthlyPlan}/month)`)}`}
               className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-none bg-[#C9A24B] hover:bg-[#B38B35] text-[#091713] text-xs uppercase tracking-[0.16em] font-bold transition"
             >
-              Enroll in Gold Plan <ArrowRight className="w-4 h-4" />
+              Enroll in Vault Plan <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
