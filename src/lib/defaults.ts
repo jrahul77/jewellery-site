@@ -1,8 +1,15 @@
 import type { CmsContent } from "./types";
 
+export const BRAND_LOGO_TEXT =
+  process.env.NEXT_PUBLIC_LOGO_TEXT?.trim() || "ThemeStacker Jewellery";
+
+export const FOOTER_CREDITS =
+  process.env.NEXT_PUBLIC_FOOTER_CREDITS?.trim() || "Copyright ThemeStacker";
+
 export const APP_CONFIG = {
   slug: "jewellery",
-  brand: "thrumble.jewellery",
+  brand: BRAND_LOGO_TEXT,
+  footerCredits: FOOTER_CREDITS,
   defaultApiUrl: "http://127.0.0.1:8007",
   frontendPort: 3007,
   navShowcaseLabel: "Live Rates & Catalog",
@@ -75,14 +82,14 @@ export const APP_CONFIG = {
 } as const;
 
 export const DEFAULT_CMS: CmsContent = {
-  "site_name": "thrumble.jewellery",
+  "site_name": BRAND_LOGO_TEXT,
   "tagline": "GIA-Certified Fine Jewellery, Bullion & Atelier ERP",
-  "logo_text": "thrumble.jewellery",
+  "logo_text": BRAND_LOGO_TEXT,
   "announcement_bar": "Live 24K / 18K / 14K Gold & Platinum Rates Updated Daily \u2022 100% GIA-Certified Diamonds & Assayed Fine Gold",
   "announcement_active": true,
   "hero_badge": "GIA Certified \u2022 Live Bullion & Flagship Salon ERP",
   "hero_title": "Heirloom Craftsmanship Meets Transparent Live Bullion Pricing",
-  "hero_subtitle": "Track live 24K/18K gold, platinum, and silver rates in USD straight from our Fifth Avenue desk, explore GIA-certified bridal and high jewellery collections, and discover our Atelier Gold & Bridal Vault Plan \u2014 powered by thrumble.jewellery ERP.",
+  "hero_subtitle": `Track live 24K/18K gold, platinum, and silver rates in USD straight from our Fifth Avenue desk, explore GIA-certified bridal and high jewellery collections, and discover our Atelier Gold & Bridal Vault Plan \u2014 powered by ${BRAND_LOGO_TEXT} ERP.`,
   "hero_cta_text": "Book Private Salon Visit",
   "hero_cta_link": "/contact",
   "hero_secondary_cta_text": "View Live Rates & Catalog",
@@ -151,7 +158,7 @@ export const DEFAULT_CMS: CmsContent = {
     }
   ],
   "showcase_title": "Live Metal Rates, Fine Collections & Atelier Vault Plans",
-  "showcase_subtitle": "Synced directly from our thrumble.jewellery Laravel ERP \u2014 inspect today's approved USD bullion rates, browse GIA-certified designs, and explore monthly 11+1 plans.",
+  "showcase_subtitle": `Synced directly from our ${BRAND_LOGO_TEXT} Laravel ERP \u2014 inspect today's approved USD bullion rates, browse GIA-certified designs, and explore monthly 11+1 plans.`,
   "testimonials_json": [
     {
       "name": "Eleanor Hughes",
@@ -178,7 +185,7 @@ export const DEFAULT_CMS: CmsContent = {
   "faq_json": [
     {
       "question": "Are the gold and platinum rates displayed here updated from your live salon?",
-      "answer": "Yes! The bullion rate ticker pulls the latest approved USD per-gram rates directly from the Metal Rates module of our thrumble.jewellery ERP."
+      "answer": `Yes! The bullion rate ticker pulls the latest approved USD per-gram rates directly from the Metal Rates module of our ${BRAND_LOGO_TEXT} ERP.`
     },
     {
       "question": "How do I inquire about a bespoke engagement ring or Vault Plan?",
@@ -197,9 +204,9 @@ export const DEFAULT_CMS: CmsContent = {
   "cta_banner_subtitle": "Book a private bridal consultation, precious metal appraisal, or Atelier Vault Plan enrollment at our New York or Beverly Hills salons.",
   "cta_banner_button_text": "Book Salon Appointment",
   "cta_banner_button_link": "/contact",
-  "about_title": "About thrumble.jewellery Atelier",
+  "about_title": `About ${BRAND_LOGO_TEXT} Atelier`,
   "about_subtitle": "Generational fine jewellery artistry elevated by transparent ERP provenance tracking.",
-  "about_story": "For over three decades, thrumble.jewellery has united European high-jewellery heritage with contemporary American luxury minimalism. Powered by our end-to-end Jewellery & Bullion ERP, every creation is serialized from bench fabrication through GIA grading and assay verification to salon display \u2014 giving every patron complete confidence in provenance, USD pricing, and heirloom longevity.",
+  "about_story": `For over three decades, ${BRAND_LOGO_TEXT} has united European high-jewellery heritage with contemporary American luxury minimalism. Powered by our end-to-end Jewellery & Bullion ERP, every creation is serialized from bench fabrication through GIA grading and assay verification to salon display \u2014 giving every patron complete confidence in provenance, USD pricing, and heirloom longevity.`,
   "mission": "To uphold absolute purity, fair live bullion pricing, and museum-grade craftsmanship across every piece we create.",
   "vision": "To be the most transparent and trusted fine jewellery maison combining master bench craftsmanship with modern retail assurance.",
   "values_json": [
@@ -238,9 +245,9 @@ export const DEFAULT_CMS: CmsContent = {
   "contact_address": "Flagship Salon, 742 Fifth Avenue, Suite 400, New York, NY 10019",
   "business_hours": "Tue \u2013 Sun: 10:00 AM \u2013 7:00 PM EST (Closed Mondays)",
   "map_embed_url": "",
-  "privacy_policy_content": "## 1. Information We Collect\nWhen you book a salon appointment, commission bespoke jewellery, or enroll in an Atelier Vault Plan through thrumble.jewellery, we collect your name, contact details, preferred salon, and (for qualifying high-value transactions) identification details required under US federal anti-money-laundering regulations.\n\n## 2. Purpose of Data Use\nYour details are used to schedule private consultations, share design estimates, administer monthly Vault Plan contributions, and issue GIA certificates, appraisals, and sales tax receipts.\n\n## 3. Confidentiality & Security\nPatron purchase histories, wishlists, bespoke CAD files, and compliance records are protected inside our role-restricted ERP with full audit logging in accordance with US privacy standards, including the CCPA and New York SHIELD Act.\n\n## 4. No Unauthorized Sharing\nWe never sell patron details to third parties. Disclosures are made solely when mandated by applicable US federal or state law.\n\n## 5. Contact\nFor privacy assistance or data access requests, write to concierge@thrumble-jewellery.com.",
-  "terms_of_service_content": "## 1. Live Bullion & Indicative Pricing\nGold, silver, and platinum rates displayed on this website reflect the latest approved USD salon rates in thrumble.jewellery ERP. Final billing rates are locked at the exact time of salon invoicing.\n\n## 2. Bespoke Commissions & Atelier Timelines\nCustom manufacturing orders require CAD sign-off and an advance deposit; final net metal weight may vary marginally (+/- 5%) due to hand-forging and stone setting.\n\n## 3. Atelier Gold & Bridal Vault Plans\nMonthly USD contribution schedules, 12th-month bonus eligibility, and maturity redemption rules follow the written Vault Enrollment Agreement provided at signup.\n\n## 4. Trade-In & Lifetime Upgrade Policy\nAll GIA-certified diamonds and assayed precious metal pieces sold by us qualify for transparent lifetime upgrade and trade-in subject to original invoice and verification.\n\n## 5. Governing Law\nThese terms are governed by the laws of the State of New York, USA, with exclusive jurisdiction in New York County, NY.",
-  "footer_description": "GIA-Certified Diamonds, 18K & 24K Fine Gold & Bullion Atelier powered by thrumble.jewellery ERP.",
+  "privacy_policy_content": `## 1. Information We Collect\nWhen you book a salon appointment, commission bespoke jewellery, or enroll in an Atelier Vault Plan through ${BRAND_LOGO_TEXT}, we collect your name, contact details, preferred salon, and (for qualifying high-value transactions) identification details required under US federal anti-money-laundering regulations.\n\n## 2. Purpose of Data Use\nYour details are used to schedule private consultations, share design estimates, administer monthly Vault Plan contributions, and issue GIA certificates, appraisals, and sales tax receipts.\n\n## 3. Confidentiality & Security\nPatron purchase histories, wishlists, bespoke CAD files, and compliance records are protected inside our role-restricted ERP with full audit logging in accordance with US privacy standards, including the CCPA and New York SHIELD Act.\n\n## 4. No Unauthorized Sharing\nWe never sell patron details to third parties. Disclosures are made solely when mandated by applicable US federal or state law.\n\n## 5. Contact\nFor privacy assistance or data access requests, write to concierge@thrumble-jewellery.com.`,
+  "terms_of_service_content": `## 1. Live Bullion & Indicative Pricing\nGold, silver, and platinum rates displayed on this website reflect the latest approved USD salon rates in ${BRAND_LOGO_TEXT} ERP. Final billing rates are locked at the exact time of salon invoicing.\n\n## 2. Bespoke Commissions & Atelier Timelines\nCustom manufacturing orders require CAD sign-off and an advance deposit; final net metal weight may vary marginally (+/- 5%) due to hand-forging and stone setting.\n\n## 3. Atelier Gold & Bridal Vault Plans\nMonthly USD contribution schedules, 12th-month bonus eligibility, and maturity redemption rules follow the written Vault Enrollment Agreement provided at signup.\n\n## 4. Trade-In & Lifetime Upgrade Policy\nAll GIA-certified diamonds and assayed precious metal pieces sold by us qualify for transparent lifetime upgrade and trade-in subject to original invoice and verification.\n\n## 5. Governing Law\nThese terms are governed by the laws of the State of New York, USA, with exclusive jurisdiction in New York County, NY.`,
+  "footer_description": `GIA-Certified Diamonds, 18K & 24K Fine Gold & Bullion Atelier powered by ${BRAND_LOGO_TEXT} ERP.`,
   "social_links_json": {
     "linkedin": "https://linkedin.com/company/jewellery-erp",
     "twitter": "https://x.com/jewellery_erp",

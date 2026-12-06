@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cinzel, Raleway } from "next/font/google";
 import "./globals.css";
+import { BRAND_LOGO_TEXT } from "@/lib/defaults";
 
 const cinzel = Cinzel({
   subsets: ["latin"],
@@ -15,9 +16,9 @@ const raleway = Raleway({
 });
 
 export const metadata: Metadata = {
-  title: "thrumble.jewellery — GIA-Certified Fine Jewellery, Bullion & Atelier ERP",
+  title: `${BRAND_LOGO_TEXT} — GIA-Certified Fine Jewellery, Bullion & Atelier ERP`,
   description:
-    "Track live 24K/18K gold and platinum rates in USD straight from our Fifth Avenue desk, explore GIA-certified bridal and high jewellery collections, and discover our Atelier Gold & Bridal Vault Plan — powered by thrumble.jewellery ERP.",
+    `Track live 24K/18K gold and platinum rates in USD straight from our Fifth Avenue desk, explore GIA-certified bridal and high jewellery collections, and discover our Atelier Gold & Bridal Vault Plan — powered by ${BRAND_LOGO_TEXT} ERP.`,
 };
 
 export default function RootLayout({

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { BRAND_LOGO_TEXT } from "@/lib/defaults";
 import { TrendingUp, Gem, PiggyBank, ArrowRight, BadgeCheck } from "lucide-react";
 
 export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
@@ -27,7 +28,7 @@ export function ErpShowcase({ erp }: { erp: Record<string, any> }) {
               <span>Today&apos;s Live Salon Bullion Rates (USD Per Gram)</span>
             </div>
             <span className="text-[11px] uppercase tracking-[0.14em] text-[#C9A24B]/80">
-              ◆ Synced live from thrumble.jewellery ERP
+              ◆ Synced live from {BRAND_LOGO_TEXT} ERP
             </span>
           </div>
 
