@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin, Clock, ExternalLink } from "lucide-react";
+import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { APP_CONFIG, FOOTER_CREDITS } from "@/lib/defaults";
 import type { CmsContent } from "@/lib/types";
 
-export function Footer({ cms, apiBaseUrl }: { cms: CmsContent; apiBaseUrl: string }) {
+export function Footer({ cms }: { cms: CmsContent; apiBaseUrl?: string }) {
   return (
     <footer className="bg-[#06100D] text-[#FBF9F3]/75 border-t border-[#C9A24B]/40">
       {/* Centered Maison Crest Band */}
@@ -32,14 +32,6 @@ export function Footer({ cms, apiBaseUrl }: { cms: CmsContent; apiBaseUrl: strin
           <p className="text-sm text-[#FBF9F3]/65 leading-relaxed">
             {cms.tagline}
           </p>
-          <a
-            href={`${apiBaseUrl}/website-cms`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#C9A24B] hover:text-[#E8D5A3] border-b border-[#C9A24B]/40 pb-1 transition"
-          >
-            Manage Content in Laravel CMS <ExternalLink className="w-3 h-3" />
-          </a>
         </div>
 
         <div>
@@ -69,7 +61,7 @@ export function Footer({ cms, apiBaseUrl }: { cms: CmsContent; apiBaseUrl: strin
             </li>
             <li>
               <a
-                href={apiBaseUrl}
+                href="https://jewellery.themestacker.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#C9A24B] hover:text-[#E8D5A3] transition"

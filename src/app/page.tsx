@@ -118,14 +118,6 @@ export default async function HomePage() {
                       <span className="text-[#C9A24B]">
                         ◆ {connected ? "Live API Connected" : "Atelier Ready"}
                       </span>
-                      <a
-                        href={`${apiBaseUrl}/website-cms`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#FBF9F3]/80 hover:text-[#E8D5A3] underline underline-offset-4 transition"
-                      >
-                        Edit CMS
-                      </a>
                     </div>
                   </div>
 

@@ -113,7 +113,7 @@ export function Navbar({
           </span>
 
           <a
-            href={apiBaseUrl}
+            href="https://jewellery.themestacker.com"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] font-medium text-[#E8D5A3] hover:text-[#FBF9F3] px-3 py-2 rounded-none border border-[#C9A24B]/35 hover:border-[#C9A24B] transition"
@@ -182,7 +182,7 @@ export function Navbar({
 
           <div className="pt-3 border-t border-[#C9A24B]/20 flex flex-col gap-2.5">
             <a
-              href={apiBaseUrl}
+              href="https://jewellery.themestacker.com"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full text-center px-4 py-2.5 rounded-none text-[11px] uppercase tracking-[0.14em] font-semibold border border-[#C9A24B]/40 text-[#E8D5A3] hover:bg-[#0F241D] transition"
