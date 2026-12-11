@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+:root {
+  --font-display: "Cinzel";
+  --font-body: "Raleway";
+}
+
+
 @theme inline {
   --font-display: var(--font-display), Georgia, "Times New Roman", serif;
   --font-body: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
